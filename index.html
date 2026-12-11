@@ -41,7 +41,6 @@
       padding: 0 16px 44px;
     }
 
-    /* Helle Marken-Kopfzeile für das Original Converso Logistik Logo (Logo.jpg) */
     .brand-header {
       width: 100%;
       max-width: 780px;
@@ -94,7 +93,6 @@
       border-radius: 50%;
     }
 
-    /* Hauptkarte */
     .main-card {
       width: 100%;
       max-width: 780px;
@@ -105,7 +103,6 @@
       overflow: hidden;
     }
 
-    /* Hero Banner */
     .hero {
       position: relative;
       height: 290px;
@@ -162,7 +159,6 @@
       padding: 28px;
     }
 
-    /* Kennzahlen-Leiste */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -191,7 +187,6 @@
       font-weight: 600;
     }
 
-    /* Start-Raster */
     .start-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -287,7 +282,6 @@
       font-weight: 700;
     }
 
-    /* Buttons als echte Links (<a>) */
     .btn-primary {
       display: block;
       width: 100%;
@@ -311,7 +305,6 @@
       margin-top: 10px;
     }
 
-    /* Fortschrittsbalken */
     .progress-box {
       margin-bottom: 22px;
     }
@@ -422,7 +415,6 @@
       padding: 6px 0;
     }
 
-    /* Kontaktformular */
     .field {
       margin-bottom: 14px;
     }
@@ -492,7 +484,6 @@
       margin-bottom: 8px;
     }
 
-    /* Footer */
     .footer {
       width: 100%;
       max-width: 780px;
@@ -517,7 +508,6 @@
 </head>
 <body>
 
-  <!-- Helle Marken-Kopfzeile mit Logo.jpg -->
   <header class="brand-header">
     <div class="logo-container">
       <img src="Logo.jpg" alt="Converso Logistik GmbH" />
@@ -651,17 +641,17 @@
 
         <div class="field">
           <label for="applicantName">Dein Name</label>
-          <input type="text" id="applicantName" class="input" placeholder="Vor- und Nachname" oninput="updateLinks()" />
+          <input type="text" id="applicantName" class="input" placeholder="Vor- und Nachname" />
         </div>
 
         <div class="field">
           <label for="applicantPhone">Deine Handynummer</label>
-          <input type="tel" id="applicantPhone" class="input" placeholder="z. B. 0171 1234567" oninput="updateLinks()" />
+          <input type="tel" id="applicantPhone" class="input" placeholder="z. B. 0171 1234567" />
         </div>
 
         <div class="field">
           <label for="reachability">Wann passt es dir am besten?</label>
-          <select id="reachability" class="select" onchange="updateLinks()">
+          <select id="reachability" class="select">
             <option value="Tagsüber erreichbar (08:00 – 16:00 Uhr)">Tagsüber erreichbar (08:00 – 16:00 Uhr)</option>
             <option value="Nach Feierabend (ab 16:00 Uhr)">Nach Feierabend (ab 16:00 Uhr)</option>
             <option value="Bitte erst mal per WhatsApp schreiben">Bitte erst mal per WhatsApp schreiben</option>
@@ -669,8 +659,8 @@
         </div>
 
         <div class="btn-stack">
-          <a id="waDirectLink" href="https://wa.me/4924049584120?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20LKW-Fahrer%20bei%20Converso%20Logistik!" target="_blank" rel="noopener" class="btn-wa">💬 Direkt per WhatsApp senden</a>
-          <a id="mailDirectLink" href="mailto:info@converso-logistik.de?subject=Expressbewerbung%20LKW-Fahrer%20(m%2Fw%2Fd)&body=Hallo%20Converso-Team%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20LKW-Fahrer!" class="btn-primary">✉️ Direkt per E-Mail an info@converso-logistik.de senden</a>
+          <a id="waDirectLink" href="#" onclick="return openContact('wa');" class="btn-wa">💬 Direkt per WhatsApp senden</a>
+          <a id="mailDirectLink" href="#" onclick="return openContact('mail');" class="btn-primary">✉️ Direkt per E-Mail an info@converso-logistik.de senden</a>
         </div>
 
         <a href="#step-4" class="btn-back">← Zurück</a>
@@ -797,7 +787,6 @@
     </div>
   </main>
 
-  <!-- Rechtlicher Footer -->
   <footer class="footer">
     <span>© Converso Logistik GmbH</span>
     <span>•</span>
@@ -807,25 +796,17 @@
   </footer>
 
   <script>
-    var WHATSAPP_NUMBER = '4915752898593';
+    var WHATSAPP_NUMBER = '4924049584120';
     var COMPANY_EMAIL = 'info@converso-logistik.de';
-    var userAnswers = {};
 
     function saveAns(key, val) {
-      userAnswers[key] = val;
-      updateLinks();
+      sessionStorage.setItem('ans_' + key, val);
     }
 
-    function updateLinks() {
-      var nameEl = document.getElementById('applicantName');
-      var phoneEl = document.getElementById('applicantPhone');
-      var reachEl = document.getElementById('reachability');
-      var waLink = document.getElementById('waDirectLink');
-      var mailLink = document.getElementById('mailDirectLink');
-
-      var name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Interessent';
-      var phone = (phoneEl && phoneEl.value.trim()) ? phoneEl.value.trim() : '-';
-      var reach = reachEl ? reachEl.value : '-';
+    function openContact(type) {
+      var name = document.getElementById('applicantName').value.trim() || 'Interessent';
+      var phone = document.getElementById('applicantPhone').value.trim() || '-';
+      var reach = document.getElementById('reachability').value;
 
       var text =
         'Hallo Converso-Team,
@@ -838,26 +819,24 @@
 ' +
         '• Telefon: ' + phone + '
 ' +
-        '• Führerschein: ' + (userAnswers.fuehrerschein || '-') + '
+        '• Führerschein: ' + (sessionStorage.getItem('ans_fuehrerschein') || '-') + '
 ' +
-        '• Schlüsselzahl 95: ' + (userAnswers.modul95 || '-') + '
+        '• Schlüsselzahl 95: ' + (sessionStorage.getItem('ans_modul95') || '-') + '
 ' +
-        '• Arbeitszeit: ' + (userAnswers.arbeitszeit || '-') + '
+        '• Arbeitszeit: ' + (sessionStorage.getItem('ans_arbeitszeit') || '-') + '
 ' +
-        '• Anfahrt/Start: ' + (userAnswers.anfahrt || '-') + '
+        '• Anfahrt/Start: ' + (sessionStorage.getItem('ans_anfahrt') || '-') + '
 ' +
         '• Erreichbarkeit: ' + reach;
 
-      if (waLink) {
-        waLink.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
-      }
-      if (mailLink) {
+      if (type === 'wa') {
+        window.location.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      } else {
         var subject = 'Expressbewerbung LKW-Fahrer (m/w/d) – ' + name;
-        mailLink.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+        window.location.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       }
+      return false;
     }
-
-    document.addEventListener('DOMContentLoaded', updateLinks);
   </script>
 </body>
 </html>
