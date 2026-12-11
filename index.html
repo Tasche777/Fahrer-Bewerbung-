@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Sekunden-Bewerbung | LKW-Fahrer (m/w/d) – Converso Logistik GmbH</title>
+  <style>
+    :root {
+      --navy: #0c192c;
+      --blue: #005596;
+      --blue-light: #e0f2fe;
+      --blue-dark: #003d6b;
+      --whatsapp: #25d366;
+      --bg-page: #f1f5f9;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 20px;
+      --shadow: 0 22px 48px -14px rgba(12, 25, 44, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px 44px;
+    }
+
+    /* Helle Marken-Kopfzeile für das Original Converso Logistik Logo (Logo.jpg) */
+    .brand-header {
+      width: 100%;
+      max-width: 780px;
+      background: var(--white);
+      margin-top: 18px;
+      margin-bottom: 18px;
+      padding: 14px 24px;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(12, 25, 44, 0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-container img {
+      max-height: 60px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .status-pill {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    /* Hauptkarte */
+    .main-card {
+      width: 100%;
+      max-width: 780px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      height: 290px;
+      background: var(--navy);
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 25, 44, 0.95) 0%, rgba(12, 25, 44, 0.45) 58%, rgba(12, 25, 44, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: var(--white);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .hero-gradient h1 {
+      font-size: clamp(1.45rem, 3.3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .hero-gradient p {
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      max-width: 580px;
+    }
+
+    .card-content {
+      padding: 28px;
+    }
+
+    /* Kennzahlen-Leiste */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Start-Raster */
+    .start-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 650px) {
+      .brand-header {
+        padding: 14px 16px;
+      }
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        height: 230px;
+      }
+      .card-content {
+        padding: 20px;
+      }
+    }
+
+    .benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .benefit-icon {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .benefit-row strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .benefit-row span {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .truck-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 3 / 4;
+      max-height: 290px;
+      width: 100%;
+      background: #e2e8f0;
+    }
+
+    .truck-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .truck-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(12, 25, 44, 0.9);
+      color: var(--white);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .truck-badge span {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Buttons als echte Links (<a>) */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: var(--white);
+      border: none;
+      padding: 17px 24px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -6px rgba(0, 85, 150, 0.45);
+    }
+
+    .sub-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Fortschrittsbalken */
+    .progress-box {
+      margin-bottom: 22px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #38bdf8);
+      border-radius: 999px;
+    }
+
+    /* REINES CSS :target NAVIGATION */
+    .step {
+      display: none;
+    }
+
+    #step-start {
+      display: block;
+    }
+
+    body:has(.step:target) #step-start {
+      display: none;
+    }
+
+    #step-1:target ~ #step-start,
+    #step-2:target ~ #step-start,
+    #step-3:target ~ #step-start,
+    #step-4:target ~ #step-start,
+    #step-contact:target ~ #step-start,
+    #step-reject:target ~ #step-start,
+    #step-thanks:target ~ #step-start,
+    #step-impressum:target ~ #step-start,
+    #step-datenschutz:target ~ #step-start {
+      display: none;
+    }
+
+    .step:target {
+      display: block !important;
+    }
+
+    .step h2 {
+      font-size: 1.32rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background: var(--white);
+      border: 2px solid var(--border);
+      padding: 15px 18px;
+      border-radius: 13px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .opt-btn:hover, .opt-btn:active {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .opt-btn .arrow {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 18px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 0;
+    }
+
+    /* Kontaktformular */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      background: var(--white);
+    }
+
+    .btn-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--whatsapp);
+      color: #064e3b;
+      border: none;
+      padding: 16px 20px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .center-msg {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .center-msg .emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .legal-content {
+      line-height: 1.6;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .legal-content h4 {
+      margin-top: 14px;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    .legal-content p {
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      max-width: 780px;
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer a {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Helle Marken-Kopfzeile mit Logo.jpg -->
+  <header class="brand-header">
+    <div class="logo-container">
+      <img src="Logo.jpg" alt="Converso Logistik GmbH" />
+    </div>
+    <div class="status-pill"><span class="pulse-dot"></span> Fahrer gesucht</div>
+  </header>
+
+  <main class="main-card">
+    <div class="hero">
+      <img src="lkw1.jpg" alt="Converso Logistik MAN Fuhrpark" />
+      <div class="hero-gradient">
+        <span class="hero-kicker">60-Sekunden-Expressbewerbung</span>
+        <h1>Jeden Abend zu Hause: LKW-Fahrer (m/w/d) gesucht!</h1>
+        <p>Ohne Lebenslauf &amp; Papierkram – beantworte 4 kurze Fragen und steig in unseren modernen MAN-Fuhrpark ein.</p>
+      </div>
+    </div>
+
+    <div class="card-content">
+
+      <!-- FRAGE 1 -->
+      <section class="step" id="step-1">
+        <div class="progress-box">
+          <div class="progress-top"><span>Frage 1 von 4</span><span>25 %</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:25%;"></div></div>
+        </div>
+        <h2>1. Welchen LKW-Führerschein hast du?</h2>
+        <p class="step-desc">Tippe einfach auf deine Klasse:</p>
+        <div class="options">
+          <a href="#step-2" class="opt-btn" onclick="saveAns('fuehrerschein','Klasse CE')">
+            <span>Klasse CE (Sattelzug / Hängerzug)</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-2" class="opt-btn" onclick="saveAns('fuehrerschein','Klasse C')">
+            <span>Klasse C (Solo-LKW über 7,5t)</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-2" class="opt-btn" onclick="saveAns('fuehrerschein','Klasse C1 / C1E')">
+            <span>Klasse C1 / C1E (bis 7,5t)</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-reject" class="opt-btn">
+            <span>Noch keinen LKW-Führerschein</span><span class="arrow">→</span>
+          </a>
+        </div>
+        <a href="#step-start" class="btn-back">← Zurück zur Übersicht</a>
+      </section>
+
+      <!-- ABSAGE -->
+      <section class="step" id="step-reject">
+        <div class="center-msg">
+          <div class="emoji">😕</div>
+          <h2>Schade, das passt aktuell leider nicht</h2>
+          <p class="step-desc" style="margin-top:8px;">Für unsere Touren ist ein gültiger LKW-Führerschein gesetzlich Pflicht. Meld dich gerne wieder, sobald du ihn in der Tasche hast!</p>
+          <a href="#step-start" class="btn-primary" style="margin-top:16px;">Zurück zum Start</a>
+        </div>
+      </section>
+
+      <!-- FRAGE 2 -->
+      <section class="step" id="step-2">
+        <div class="progress-box">
+          <div class="progress-top"><span>Frage 2 von 4</span><span>50 %</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:50%;"></div></div>
+        </div>
+        <h2>2. Sind Schlüsselzahl 95 &amp; Fahrerkarte gültig?</h2>
+        <p class="step-desc">Kurzcheck für deinen Start:</p>
+        <div class="options">
+          <a href="#step-3" class="opt-btn" onclick="saveAns('modul95','Ja, alles gültig')">
+            <span>Ja, alles gültig – bin sofort startklar</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-3" class="opt-btn" onclick="saveAns('modul95','Muss verlängert werden')">
+            <span>Muss demnächst verlängert werden</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-3" class="opt-btn" onclick="saveAns('modul95','Nicht vorhanden')">
+            <span>Nein, aktuell nicht vorhanden</span><span class="arrow">→</span>
+          </a>
+        </div>
+        <a href="#step-1" class="btn-back">← Zurück</a>
+      </section>
+
+      <!-- FRAGE 3 -->
+      <section class="step" id="step-3">
+        <div class="progress-box">
+          <div class="progress-top"><span>Frage 3 von 4</span><span>75 %</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div>
+        </div>
+        <h2>3. Welche Arbeitszeiten passen dir am besten?</h2>
+        <p class="step-desc">Damit deine Touren zu deinem Alltag passen:</p>
+        <div class="options">
+          <a href="#step-4" class="opt-btn" onclick="saveAns('arbeitszeit','Tagestour')">
+            <span>Klassische Tagestour (nachmittags heim)</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-4" class="opt-btn" onclick="saveAns('arbeitszeit','Schichtdienst')">
+            <span>Schichtdienst (Früh- und Spätschicht)</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-4" class="opt-btn" onclick="saveAns('arbeitszeit','Nachttour / Linie')">
+            <span>Nachttour / Linienverkehr</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-4" class="opt-btn" onclick="saveAns('arbeitszeit','Zeitlich flexibel')">
+            <span>Bin da zeitlich flexibel</span><span class="arrow">→</span>
+          </a>
+        </div>
+        <a href="#step-2" class="btn-back">← Zurück</a>
+      </section>
+
+      <!-- FRAGE 4 -->
+      <section class="step" id="step-4">
+        <div class="progress-box">
+          <div class="progress-top"><span>Frage 4 von 4</span><span>100 %</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+        </div>
+        <h2>4. Anfahrt nach Baesweiler &amp; Starttermin?</h2>
+        <p class="step-desc">Damit du keinen langen Arbeitsweg hast:</p>
+        <div class="options">
+          <a href="#step-contact" class="opt-btn" onclick="saveAns('anfahrt','Unter 20 Min. – ab sofort')">
+            <span>Unter 20 Min. Anfahrt – Start ab sofort</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-contact" class="opt-btn" onclick="saveAns('anfahrt','Unter 20 Min. – nach Frist')">
+            <span>Unter 20 Min. Anfahrt – nach Kündigungsfrist</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-contact" class="opt-btn" onclick="saveAns('anfahrt','20 bis 40 Min. Anfahrt')">
+            <span>20 bis 40 Min. Anfahrt</span><span class="arrow">→</span>
+          </a>
+          <a href="#step-contact" class="opt-btn" onclick="saveAns('anfahrt','Über 40 Min. Anfahrt')">
+            <span>Über 40 Min. Anfahrt</span><span class="arrow">→</span>
+          </a>
+        </div>
+        <a href="#step-3" class="btn-back">← Zurück</a>
+      </section>
+
+      <!-- KONTAKT -->
+      <section class="step" id="step-contact">
+        <h2>Top, das passt! 🎉 Wie erreichen wir dich?</h2>
+        <p class="step-desc">Wir melden uns kurz für alle Details zu Touren, LKW &amp; Gehalt:</p>
+
+        <div class="field">
+          <label for="applicantName">Dein Name</label>
+          <input type="text" id="applicantName" class="input" placeholder="Vor- und Nachname" oninput="updateLinks()" />
+        </div>
+
+        <div class="field">
+          <label for="applicantPhone">Deine Handynummer</label>
+          <input type="tel" id="applicantPhone" class="input" placeholder="z. B. 0171 1234567" oninput="updateLinks()" />
+        </div>
+
+        <div class="field">
+          <label for="reachability">Wann passt es dir am besten?</label>
+          <select id="reachability" class="select" onchange="updateLinks()">
+            <option value="Tagsüber erreichbar (08:00 – 16:00 Uhr)">Tagsüber erreichbar (08:00 – 16:00 Uhr)</option>
+            <option value="Nach Feierabend (ab 16:00 Uhr)">Nach Feierabend (ab 16:00 Uhr)</option>
+            <option value="Bitte erst mal per WhatsApp schreiben">Bitte erst mal per WhatsApp schreiben</option>
+          </select>
+        </div>
+
+        <div class="btn-stack">
+          <a id="waDirectLink" href="https://wa.me/4924049584120?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20LKW-Fahrer%20bei%20Converso%20Logistik!" target="_blank" rel="noopener" class="btn-wa">💬 Direkt per WhatsApp senden</a>
+          <a id="mailDirectLink" href="mailto:info@converso-logistik.de?subject=Expressbewerbung%20LKW-Fahrer%20(m%2Fw%2Fd)&body=Hallo%20Converso-Team%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20LKW-Fahrer!" class="btn-primary">✉️ Direkt per E-Mail an info@converso-logistik.de senden</a>
+        </div>
+
+        <a href="#step-4" class="btn-back">← Zurück</a>
+      </section>
+
+      <!-- DANKE -->
+      <section class="step" id="step-thanks">
+        <div class="center-msg">
+          <div class="emoji">🙌</div>
+          <h2>Danke für deine Bewerbung!</h2>
+          <p class="step-desc" style="margin-top:8px;">Deine Angaben sind bei uns eingegangen. Wir melden uns wie gewünscht kurzfristig bei dir!</p>
+          <a href="#step-start" class="btn-primary" style="margin-top:16px;">Zurück zur Startseite</a>
+        </div>
+      </section>
+
+      <!-- IMPRESSUM -->
+      <section class="step" id="step-impressum">
+        <h2>Impressum</h2>
+        <div class="legal-content">
+          <p><strong>Angaben gemäß § 5 DDG (ehem. TMG):</strong><br />
+          Converso Logistik GmbH<br />
+          Konrad-Zuse-Str. 1C<br />
+          52477 Alsdorf</p>
+
+          <h4>Vertreten durch:</h4>
+          <p>Manfred Steffens</p>
+
+          <h4>Kontakt:</h4>
+          <p>Telefon: 02404 - 95 84 12 - 0<br />
+          Telefax: 02404 - 95 84 12 - 29<br />
+          E-Mail: info@converso-logistik.de</p>
+
+          <h4>Registereintrag:</h4>
+          <p>Eintragung im Handelsregister.<br />
+          Registergericht: Amtsgericht Aachen<br />
+          Registernummer: HRB 18387</p>
+
+          <h4>Umsatzsteuer-ID:</h4>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+          DE 815448111</p>
+        </div>
+        <a href="#step-start" class="btn-primary" style="margin-top:20px;">← Zurück zur Bewerbung</a>
+      </section>
+
+      <!-- DATENSCHUTZ -->
+      <section class="step" id="step-datenschutz">
+        <h2>Datenschutzhinweise</h2>
+        <div class="legal-content">
+          <h4>1. Verantwortliche Stelle</h4>
+          <p>Verantwortlich für die Datenverarbeitung auf dieser Bewerbungsseite ist:<br />
+          <strong>Converso Logistik GmbH</strong><br />
+          Konrad-Zuse-Str. 1C, 52477 Alsdorf<br />
+          Telefon: 02404 - 95 84 12 - 0<br />
+          E-Mail: info@converso-logistik.de</p>
+
+          <h4>2. Verarbeitung deiner Bewerbungsdaten</h4>
+          <p>Wenn du über diese Seite Angaben zu deiner Qualifikation (Führerscheinklasse, Schlüsselzahl 95, gewünschte Arbeitszeit, Anfahrt) sowie deinen Namen und deine Telefonnummer übermittelst, verarbeiten wir diese Daten ausschließlich zur Bearbeitung deiner Bewerbung und zur Kontaktaufnahme (Art. 6 Abs. 1 lit. b DSGVO bzw. § 26 BDSG).</p>
+
+          <h4>3. Kontaktaufnahme per WhatsApp oder E-Mail</h4>
+          <p>Wenn du den Button „Direkt per WhatsApp senden“ nutzt, wirst du an den Dienst WhatsApp (WhatsApp Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland) weitergeleitet. Nutzt du den Button „Direkt per E-Mail senden“, öffnet sich dein eigenes E-Mail-Programm mit den vorausgefüllten Angaben an info@converso-logistik.de.</p>
+
+          <h4>4. Deine Rechte &amp; ausführliche Datenschutzerklärung</h4>
+          <p>Dir stehen jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung sowie Widerspruch zu. Die vollständige Datenschutzerklärung unseres Unternehmens findest du unter:<br />
+          <strong>https://www.converso-logistik.de/datenschutz/</strong></p>
+        </div>
+        <a href="#step-start" class="btn-primary" style="margin-top:20px;">← Zurück zur Bewerbung</a>
+      </section>
+
+      <!-- START -->
+      <section class="step" id="step-start">
+        <div class="stats-strip">
+          <div class="stat-box">
+            <strong>48 Fahrzeuge</strong>
+            <span>Moderner Fuhrpark</span>
+          </div>
+          <div class="stat-box">
+            <strong>42 Kollegen</strong>
+            <span>Starkes Team</span>
+          </div>
+          <div class="stat-box">
+            <strong>18+ Jahre</strong>
+            <span>Erfahrung vor Ort</span>
+          </div>
+        </div>
+
+        <div class="start-grid">
+          <div class="benefits">
+            <div class="benefit-row">
+              <div class="benefit-icon">🏠</div>
+              <div>
+                <strong>100 % Nahverkehr</strong>
+                <span>Feierabend jeden Tag zu Hause – keine Wochenendtouren</span>
+              </div>
+            </div>
+            <div class="benefit-row">
+              <div class="benefit-icon">🚛</div>
+              <div>
+                <strong>Fester, moderner MAN-LKW</strong>
+                <span>Top-gepflegte Fahrzeuge mit moderner Ausstattung</span>
+              </div>
+            </div>
+            <div class="benefit-row">
+              <div class="benefit-icon">💶</div>
+              <div>
+                <strong>Pünktliches Gehalt + Extras</strong>
+                <span>Faire Vergütung, volle Spesen &amp; attraktive Prämien</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="truck-card">
+            <img src="lkw2.jpg" alt="Converso MAN TGX Sattelzugmaschine" />
+            <div class="truck-badge">
+              <div>Dein neuer Arbeitsplatz</div>
+              <span>MAN TGX</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#step-1" class="btn-primary">Jetzt in 60 Sek. starten →</a>
+        <p class="sub-hint">⚡ Dauert unter 1 Minute • 100 % unverbindlich</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Rechtlicher Footer -->
+  <footer class="footer">
+    <span>© Converso Logistik GmbH</span>
+    <span>•</span>
+    <a href="#step-impressum">Impressum</a>
+    <span>•</span>
+    <a href="#step-datenschutz">Datenschutz</a>
+  </footer>
+
+  <script>
+    var WHATSAPP_NUMBER = '4915752898593';
+    var COMPANY_EMAIL = 'info@converso-logistik.de';
+    var userAnswers = {};
+
+    function saveAns(key, val) {
+      userAnswers[key] = val;
+      updateLinks();
+    }
+
+    function updateLinks() {
+      var nameEl = document.getElementById('applicantName');
+      var phoneEl = document.getElementById('applicantPhone');
+      var reachEl = document.getElementById('reachability');
+      var waLink = document.getElementById('waDirectLink');
+      var mailLink = document.getElementById('mailDirectLink');
+
+      var name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Interessent';
+      var phone = (phoneEl && phoneEl.value.trim()) ? phoneEl.value.trim() : '-';
+      var reach = reachEl ? reachEl.value : '-';
+
+      var text =
+        'Hallo Converso-Team,
+
+' +
+        'ich interessiere mich für die Stelle als LKW-Fahrer (m/w/d)!
+
+' +
+        '• Name: ' + name + '
+' +
+        '• Telefon: ' + phone + '
+' +
+        '• Führerschein: ' + (userAnswers.fuehrerschein || '-') + '
+' +
+        '• Schlüsselzahl 95: ' + (userAnswers.modul95 || '-') + '
+' +
+        '• Arbeitszeit: ' + (userAnswers.arbeitszeit || '-') + '
+' +
+        '• Anfahrt/Start: ' + (userAnswers.anfahrt || '-') + '
+' +
+        '• Erreichbarkeit: ' + reach;
+
+      if (waLink) {
+        waLink.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      }
+      if (mailLink) {
+        var subject = 'Expressbewerbung LKW-Fahrer (m/w/d) – ' + name;
+        mailLink.href = 'mailto:' + COMPANY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', updateLinks);
+  </script>
+</body>
+</html>
